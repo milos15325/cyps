@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>CYPS - Gaming zajednica</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; margin:0; padding:0; }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+            background: radial-gradient(circle at top, #111827, #020617);
+            color:#e5e7eb;
+            line-height:1.6;
+        }
+
+        a { color:inherit; text-decoration:none; }
+        img { max-width:100%; display:block; }
+
+        .container {
+            max-width:1100px;
+            margin:0 auto;
+            padding:24px 16px 40px;
+        }
+
+        /* LOGO CENTAR */
+        header.hero {
+            padding:32px 0 10px;
+        }
+
+        .center-logo {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .center-logo img {
+            height:160px;
+        }
+
+        .hero-main {
+            margin-top:22px;
+            text-align:center;
+        }
+
+        .hero-title {
+            font-size:2.2rem;
+            margin-bottom:8px;
+        }
+
+        .hero-subtitle {
+            max-width:650px;
+            margin:0 auto;
+            opacity:0.9;
+        }
+
+        /* Sekcije */
+        .about {
+            margin-top:40px;
+            display:grid;
+            gap:24px;
+        }
+
+        .about-text,
+        .vm-card {
+            background:rgba(15,23,42,0.95);
+            border-radius:16px;
+            padding:20px 24px;
+            border:1px solid rgba(148,163,184,0.45);
+        }
+
+        .about-text h2 {
+            font-size:1.4rem;
+            margin-bottom:6px;
+        }
+
+        .vision-mission {
+            display:grid;
+            gap:16px;
+        }
+
+        @media (min-width:768px) {
+            .vision-mission {
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+
+        .vm-card h3 {
+            font-size:1.1rem;
+            margin-bottom:4px;
+        }
+
+        /* Pricing */
+        .pricing {
+            margin-top:48px;
+        }
+
+        .pricing-header {
+            text-align:center;
+            margin-bottom:24px;
+        }
+
+        .pricing-grid {
+            display:grid;
+            gap:20px;
+        }
+
+        @media (min-width:768px) {
+            .pricing-grid {
+                grid-template-columns:repeat(3,minmax(0,1fr));
+            }
+        }
+
+        .pricing-card {
+            background:rgba(15,23,42,0.97);
+            border-radius:18px;
+            padding:20px 18px;
+            border:1px solid rgba(148,163,184,0.5);
+            transition:0.2s;
+        }
+
+        .pricing-card:hover {
+            transform:translateY(-4px);
+            border-color:#a855f7;
+        }
+
+        .pricing-label {
+            font-size:0.8rem;
+            opacity:0.7;
+            letter-spacing:0.12em;
+        }
+
+        .pricing-name {
+            font-size:1.2rem;
+            font-weight:700;
+        }
+
+        .price {
+            font-size:1.8rem;
+            font-weight:800;
+        }
+
+        .price span {
+            font-size:0.9rem;
+            opacity:0.8;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            margin-top:48px;
+            background:rgba(15,23,42,0.97);
+            border-radius:20px;
+            padding:24px 20px;
+            border:1px solid rgba(148,163,184,0.6);
+        }
+
+        .newsletter-form {
+            display:flex;
+            flex-direction:column;
+            gap:10px;
+        }
+
+        @media (min-width:640px) {
+            .newsletter-form-row {
+                display:flex;
+                gap:10px;
+            }
+        }
+
+        input[type="email"] {
+            flex:1;
+            padding:10px 12px;
+            border-radius:999px;
+            border:1px solid rgba(148,163,184,0.8);
+            background:rgba(15,23,42,0.95);
+            color:#e5e7eb;
+        }
+
+        .btn-primary {
+            padding:10px 18px;
+            border-radius:999px;
+            border:none;
+            cursor:pointer;
+            background:linear-gradient(135deg,#a855f7,#f97316);
+            color:white;
+        }
+
+        .newsletter-message {
+            margin-top:8px;
+            font-size:0.9rem;
+        }
+
+        /* Kontakt */
+        .contact-box {
+            margin-top:32px;
+            background:rgba(15,23,42,0.95);
+            border-radius:16px;
+            padding:20px 24px;
+            border:1px solid rgba(148,163,184,0.5);
+        }
+
+        .contact-email {
+            font-size:1.1rem;
+            font-weight:700;
+            margin-top:6px;
+        }
+
+        /* Social */
+        .social {
+            margin-top:28px;
+        }
+
+        .social-links {
+            display:flex;
+            gap:10px;
+        }
+
+        .social-link {
+            width:42px;
+            height:42px;
+            border-radius:999px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            border:1px solid rgba(148,163,184,0.85);
+            font-size:1.4rem;
+        }
+
+        footer {
+            margin-top:32px;
+            text-align:center;
+            opacity:0.7;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HERO -->
+<header class="hero">
+    <div class="center-logo">
+        <img src="images/logo_1.1.png" alt="CYPS Logo">
+    </div>
+
+    <div class="hero-main">
+        <h1 class="hero-title">Dobrodošli u CYPS</h1>
+        <p class="hero-subtitle">
+            CYPS je gaming zajednica za igrače koji žele više od obične igre.
+Ovde dobijaš tim, podršku, iskustvo profesionalnih igrača i okruženje u kome napreduješ,
+učiš i razvijaš svoje veštine kroz ozbiljan i organizovan pristup u League of Legends-u.
+        </p>
+    </div>
+</header>
+
+<!-- O NAMA -->
+<section class="about">
+    <article class="about-text">
+        <h2>Ko smo mi?</h2>
+        <p>
+            CYPS je gaming zajednica posvećena igračima koji žele napredak, podršku i timsko okruženje.
+            Bilo da igraš iz zabave ili imaš ozbiljniju esports ambiciju, ovde dobijaš zajednicu, strukturu i šansu da rasteš.
+        </p>
+    </article>
+
+    <div class="vision-mission">
+        <article class="vm-card">
+            <h3>Vizija</h3>
+            <p>
+                Naša vizija je da igrači u CYPS zajednici stalno unapređuju sebe.
+		Kroz edukaciju, timski rad i jasne ciljeve, želimo da svaki igrač ima priliku da podigne svoj nivo igre i razvije veštine koje će mu značiti i u igri i van nje.
+            </p>
+        </article>
+
+        <article class="vm-card">
+            <h3>Misija</h3>
+            <p>
+                Naša misija je da igračima obezbedimo okruženje u kome mogu da napreduju kroz edukaciju i praksu.
+		CYPS organizuje treninge sa trenerima koji su profesionalni igrači, analize mečeva i duel takmičenja, kako bi članovi zajednice mogli da unaprede svoje skill-ove i dođu do nivoa koji sami žele.
+            </p>
+        </article>
+    </div>
+</section>
+
+<!-- PAKETI -->
+<section class="pricing">
+    <div class="pricing-header">
+        <h2>Šta dobijaš u CYPS zajednici</h2>
+        <p>Cene su informativnog tipa i pokazuju nivo pogodnosti.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <article class="pricing-card">
+            <div class="pricing-label">Osnovno</div>
+            <div class="pricing-name">Mesečna pretplata</div>
+            <div class="price">9.99€ <span>/ mesečno</span></div>
+            <p>Idealna opcija za igrače koji žele stabilan napredak bez pritiska.
+Dobijaš pristup CYPS zajednici, redovne objave o edukacijama, turnirima i događajima,
+Q&A sesiju jednom nedeljno i analizu odabranih scenarija koje treneri komentarišu kao edukativni materijal za sve članove.</p>
+        </article>
+
+        <article class="pricing-card">
+            <div class="pricing-label">Najpopularnije</div>
+            <div class="pricing-name">Godišnja pretplata</div>
+            <div class="price">99.99€ <span>/ godišnje</span></div>
+            <p>Isti benefiti kao mesečna pretplata, ali za one koji znaju da žele da ostanu u zajednici duže i žele povoljniju cenu.
+Godišnji plan je namenjen igračima koji žele kontinuitet, stabilan napredak
+i sigurno mesto u zajednici tokom cele godine.</p>
+        </article>
+
+        <article class="pricing-card">
+            <div class="pricing-label">Za ozbiljne igrače</div>
+            <div class="pricing-name">Premium plan</div>
+            <div class="price">99.99€ <span>/ mesečno</span></div>
+            <p>Sve iz osnovnog plana, plus jedan dodatni nedeljni sastanak za dublju analizu igre i čak 8 personalnih coaching sesija mesečno, gde dobijaš direktne savete samo za sebe.
+</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Pridruži se prvoj generaciji CYPS članova</h2>
+    <p>
+        Budi među prvima koji će dobiti poziv, rani pristup platformi i specijalne pogodnosti kada krenemo sa radom.
+    </p>
+
+    <form class="newsletter-form" id="newsletter-form">
+        <div></div>
+
+        <div class="newsletter-form-row">
+            <input type="email" id="email" placeholder="Unesi email i čekaj poziv" required>
+            <button type="submit" class="btn-primary">Prijavi se</button>
+        </div>
+    </form>
+
+    <p id="newsletter-message" class="newsletter-message"></p>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact-box">
+    <h2>Kontakt</h2>
+    <p>Ako želiš saradnju, informacije ili detalje o zajednici piši nam:</p>
+    <p class="contact-email">info@cyps.com</p>
+</section>
+
+<!-- SOCIAL -->
+<section class="social">
+    <h3>Pridruži nam se</h3>
+
+    <div class="social-links">
+        <a class="social-link" href="https://discord.gg/pVtKgWC8" target="_blank">🛡️</a>
+        <a class="social-link" href="https://www.youtube.com/@skaiy589" target="_blank">▶</a>
+        <a class="social-link" href="https://www.tiktok.com/" target="_blank">♪</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © <span id="year"></span> CYPS — sva prava zadržana.
+</footer>
+
+</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const form = document.getElementById("newsletter-form");
+const emailInput = document.getElementById("email");
+const message = document.getElementById("newsletter-message");
+
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (!emailInput.value) {
+        message.textContent = "Unesi validnu email adresu.";
+        message.style.color = "#ff7070";
+        return;
+    }
+
+    message.textContent = "Hvala! Uspešno si se prijavio na CYPS newsletter.";
+    message.style.color = "#4ade80";
+    form.reset();
+});
+</script>
+</body>
+</html>
